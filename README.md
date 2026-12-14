@@ -1,6 +1,6 @@
 # proxy-bots
 
-Modular AI proxy-bot protocols, prompts, and workflow definitions aligned with ProjectEngine standards.
+Modular AI proxy-bot protocols, prompts, and workflow definitions aligned with project-engine standards.
 
 ## Live Site
 * GitHub Pages: `https://innov8tor3.github.io/proxy-bots/`
