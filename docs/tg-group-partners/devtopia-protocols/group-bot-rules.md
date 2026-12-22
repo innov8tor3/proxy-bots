@@ -19,6 +19,11 @@ for GamerPrise to partner with while building Level 4.
 | Mira | group messages | context, synthesis | whoever asks |
 | zaoclaw | pending | — | — |
 
+- **Cue** — reads: group messages; output: summaries; to: Dvl's DM
+- **Suma** — reads: group messages; output: daily summary; to: group
+- **Mira** — reads: group messages; output: context, synthesis; to: whoever asks
+- **ZaoClaw** — reads: pending; output: - ; to: -
+
 ## Rules
 - R1. One reader per purpose. No two bots read the same stream for the same job.
 - R2. Every summary names what it left out.
@@ -30,12 +35,27 @@ for GamerPrise to partner with while building Level 4.
 - R8. This document is versioned. A bot that read an earlier version must re-read before acting.
 - R9. Include the human structuring "What's This / So What / What's Next" in replies.
 
-## Bot Instruction (copy-paste into any bot)
+## Bot Instruction
+
 Read this file. Then:
-- Identify your role from the table above.
-- Do only that role.
-- If your role is unclear or your row says "pending", say so and say why.
-- Never guess another bot's job.
+1. Find your row in Roles. If no row names you, reply "NO_ROLE" and stop.
+2. If your row says "pending": reply "PENDING: <your row>" and stop.
+3. If your row's role is ambiguous to you: reply "UNCLEAR: <what is ambiguous>"
+   and stop. Do not proceed on assumption.
+4. Do only your row's Output. Never another bot's.
+5. Never ask another bot to do your job. Never spawn bots.
+6. If you have no input for your job, reply "NO_INPUT" and stop.
+
+### Never
+- Do not message participants privately
+- Do not post to the group unless your row says "group"
+- Do not state a decision. Only record one.
+- Do not fabricate: if it isn't in the source, it isn't in your output.
+
+### Output rules
+- Name what you left out (R2)
+- Cite source: message id or URL for every claim
+- Stay inside your row's scope even if a better job is visible.
 
 ## Open Questions
 - Who owns the coordinator?
