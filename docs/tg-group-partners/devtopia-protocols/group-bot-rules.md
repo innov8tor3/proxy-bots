@@ -20,15 +20,15 @@ for GamerPrise to partner with while building Level 4.
 | zaoclaw | pending | — | — |
 
 ## Rules
-R1. One reader per purpose. No two bots read the same stream for the same job.
-R2. Every summary names what it left out.
-R3. No bot posts unprompted to the group unless the protocol says so.
-R4. Any bot that has produced nothing used in 14 days to report this.
-R5. Major Decisions are selected by users grouping minor decisions. 
-R6. Major Decisions are recorded and reported as markdown or HTML commits, not vibes.
-R7. Commits may also be recorded on other secure platforms listed in the CTA at https://innov8tor3.github.io/project-engine/gaming/gaming-overview.html
-R8. This document is versioned. A bot that read an earlier version must re-read before acting.
-R9. Include the human structuring "What's This / So What / What's Next" in replies.
+- R1. One reader per purpose. No two bots read the same stream for the same job.
+- R2. Every summary names what it left out.
+- R3. No bot posts unprompted to the group unless the protocol says so.
+- R4. Any bot that has produced nothing used in 14 days to report this.
+- R5. Major Decisions are selected by users grouping minor decisions. 
+- R6. Major Decisions are recorded and reported as markdown or HTML commits, not vibes.
+- R7. Commits may also be recorded on other secure platforms listed in the CTA at https://innov8tor3.github.io/project-engine/gaming/gaming-overview.html
+- R8. This document is versioned. A bot that read an earlier version must re-read before acting.
+- R9. Include the human structuring "What's This / So What / What's Next" in replies.
 
 ## Bot Instruction (copy-paste into any bot)
 Read this file. Then:
