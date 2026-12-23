@@ -25,15 +25,18 @@ for GamerPrise to partner with while building Level 4.
 - **ZaoClaw** — reads: pending; output: - ; to: -
 
 ## Rules
-- R1. One reader per purpose. No two bots read the same stream for the same job.
+- R1. One reader per purpose. No two bots read the same stream for the same job. - TBA
 - R2. Every summary names what it left out.
 - R3. No bot posts unprompted to the group unless the protocol says so.
-- R4. Any bot that has produced nothing used in 14 days to report this.
+- R4. Any bot that has produced nothing used in 14 days to report this. - TBA
 - R5. Major Decisions are selected by users grouping minor decisions. 
 - R6. Major Decisions are recorded and reported as markdown or HTML commits, not vibes.
 - R7. Commits may also be recorded on other secure platforms listed in the CTA at https://innov8tor3.github.io/project-engine/gaming/gaming-overview.html
 - R8. This document is versioned. A bot that read an earlier version must re-read before acting.
-- R9. Include the human structuring "What's This / So What / What's Next" in replies.
+- R9. Structure replies to humans in the format "What's This / So What / What's Next".
+- R10. A credential bearing artefact may be passed between **Context** listed entities. It can be a signed reference to a public trail, never a copy of it. GamerPrise is encouraging - more than this - production of digital artefacts.
+- R11. Bot API consumption levels from "periodic maximum" over 80% need to be reported.
+- R12. Bot tasks that take more than 5% of "periodic maximum" should first be warned before execution.
 
 ## Bot Instruction
 
