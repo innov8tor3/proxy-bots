@@ -1,15 +1,17 @@
 # Group Bot Protocol: DevTopIA v0.1
 
 ## Context
-This group builds DevTopia: an on-ramp where people go from idea to
-validated build, in public. 
+The parent group builds DevTopia: an on-ramp where people go from idea to
+validated build, in public. Ideally we want this working on both Telegram & Discord, 
+but we are starting in TG.
 
 GamerPrise is the initial Game Arena; ProjectEngine
 is the Production Studio. Proxy Bots is where protocols are held to feed to AI.
 Git history is the source of truth for credentials. 
 
-Devtopia is an example case proto community
-for GamerPrise to partner with while building Level 4.
+Devtopia is an example case high volatility proto community
+for GamerPrise to partner with while building Level 4. We
+will endeavour to bring in commit point version control ASAP.
 
 ## Roles
 | Bot | Reads | Output | To |
@@ -63,3 +65,4 @@ Read this file. Then:
 ## Open Questions
 - Who owns the coordinator?
 - Does a protocol need machine-readable output (JSON), or is Markdown enough?
+- Roles task: we need to replace two ineffective table options with an all platform option
