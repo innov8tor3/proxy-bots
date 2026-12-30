@@ -154,12 +154,49 @@
     <main id="overview">
       <h1>Proxy Bots</h1>
       <p class="intro">
-        Modular AI proxy-bot protocols, role specifications, and workflow definitions aligned with ProjectEngine standards.
+        Modular AI proxy-bot protocols, role specifications, and workflow definitions aligned with ProjectEngine Studio design standards.
       </p>
 
       <!-- === REPEATABLE BLOCK === -->
       <section class="dropdown-block" data-stage="shoot">
-        <h2 class="block-title">Role &amp; Prompt Protocols</h2>
+        <h2 class="block-title">Master Protocols</h2>
+        <br><br>
+      </section>
+
+      <button
+        id="toggleSubDisplay"
+        class="toggle-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="subDisplay"
+        onclick="toggleSubDisplay('subDisplay', this)"
+      >
+        <span>Open Core Architecture</span>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+
+      <section id="subDisplay" class="sub-display" aria-label="Core architecture panels">
+        <a class="panel-card" href="#role-protocols">
+          <h2>1. Protocol Master Builder</h2>
+          <p>Everything builds from here, the same way this home page lists all top levels.</p>
+          <p>protocol-factory.md</p>
+        </a>
+
+        <a class="panel-card" href="#human-gates">
+          <h2>2. Commit Points</h2>
+          <p>When working in dialogue with AI chat bots, require them to offer periodic commit points.</p>
+          <p>commit-point.md</p>
+        </a>
+
+        <a class="panel-card" href="#project-engine">
+          <h2>3. TBC</h2>
+          <p>Cross-links into canonical setup protocols, templates, and GamerPrise progression workflows.</p>
+        </a>
+      </section>
+      
+      <!-- === REPEATABLE BLOCK === -->
+      <section class="dropdown-block" data-stage="shoot">
+        <h2 class="block-title">Human In The Loop Protocols</h2>
         <br><br>
       </section>
 
@@ -178,7 +215,7 @@
       <section id="subDisplay" class="sub-display" aria-label="Core architecture panels">
         <a class="panel-card" href="#role-protocols">
           <h2>1. Role &amp; Prompt Protocols</h2>
-          <p>Standardised Markdown definitions governing specialist bot personas, context boundaries, and output formats.</p>
+          <p>Standardised Markdown definitions governing bot identity functions, context boundaries, and output formats.</p>
         </a>
 
         <a class="panel-card" href="#human-gates">
@@ -187,7 +224,43 @@
         </a>
 
         <a class="panel-card" href="#project-engine">
-          <h2>3. ProjectEngine Integration</h2>
+          <h2>3. TBC</h2>
+          <p>Cross-links into canonical setup protocols, templates, and GamerPrise progression workflows.</p>
+        </a>
+      </section>
+      
+      <!-- === REPEATABLE BLOCK === -->
+      <section class="dropdown-block" data-stage="shoot">
+        <h2 class="block-title">Integration with Project Engine</h2>
+        <br><br>
+      </section>
+
+      <button
+        id="toggleSubDisplay"
+        class="toggle-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="subDisplay"
+        onclick="toggleSubDisplay('subDisplay', this)"
+      >
+        <span>Open Core Architecture</span>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+
+      <section id="subDisplay" class="sub-display" aria-label="Core architecture panels">
+        <a class="panel-card" href="#role-protocols">
+          <h2>1. Community Handover</h2>
+          <p>In GamerPrise landscapes, handing over from L3 tech to L4 community, fast and smart.</p>
+          <p>community-handoff held in project-engine</p>
+        </a>
+
+        <a class="panel-card" href="#human-gates">
+          <h2>2. TBC</h2>
+          <p>Explicit checkpoints ensuring repository permissions, public deployments, and external actions require human sign-off.</p>
+        </a>
+
+        <a class="panel-card" href="#project-engine">
+          <h2>3. TBC</h2>
           <p>Cross-links into canonical setup protocols, templates, and GamerPrise progression workflows.</p>
         </a>
       </section>
