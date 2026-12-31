@@ -1,314 +1,515 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Proxy Bots | ProjectEngine</title>
+  <meta name="description" content="Modular AI proxy-bot protocols, role specifications, and workflow definitions aligned with ProjectEngine Studio design standards." />
   <style>
     :root {
-      /* === ACTIVE THEME: Stage 2 — Dark Green (Emerging Shoot) === */
-      --bg-base: rgb(14, 24, 18);
-      --bg-glow: rgb(28, 52, 36);
-      --panel-bg: rgba(46, 82, 56, 0.34);
-      --panel-bg-hover: rgba(68, 118, 82, 0.48);
-      --panel-border: rgba(145, 198, 154, 0.26);
-      --accent: rgb(116, 186, 128);
-      --text-main: rgb(236, 244, 237);
-      --text-muted: rgb(172, 194, 176);
+      --bg: #f6f5f2;
+      --ink: #1e201d;
+      --muted: #565b55;
+      --card-bg: #ffffff;
+      --nav-bg: rgba(246, 245, 242, 0.9);
+      --border: #dad8d0;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --max-w: 1080px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      min-height: 100vh;
-      padding: 2rem 1.25rem;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--text-main);
-      background:
-        radial-gradient(circle at 18% 15%, var(--bg-glow) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(255, 255, 255, 0.04) 0%, transparent 40%),
-        var(--bg-base);
-    }
-
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
-    }
-
-    header.topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--panel-border);
-      margin-bottom: 2rem;
-    }
-
-    header.topbar nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      margin-left: 1.25rem;
-      font-size: 0.95rem;
-    }
-
-    header.topbar nav a:hover { color: var(--accent); }
-
-    h1 { font-size: 2rem; margin-bottom: 0.6rem; }
-
-    .intro {
-      font-size: 1.05rem;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
       line-height: 1.55;
-      color: var(--text-muted);
-      max-width: 68ch;
-      margin-bottom: 1.5rem;
     }
 
-    .toggle-btn {
+    /* Top Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 3.5rem;
+    }
+
+    .hero {
+      margin-bottom: 2.25rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* Section Theme System: Soil -> Shoots -> Flowers */
+    .pb-section {
+      --pb-surface: #f7f7f5;
+      --pb-border: #d6d6d0;
+      --pb-accent: #333333;
+      --pb-ink: #1f2320;
+      --pb-muted: #525753;
+      --pb-panel-bg: #ffffff;
+      --pb-pill-bg: #ecece8;
+
+      margin: 1.75rem 0;
+      padding: 1.4rem;
+      border: 1px solid var(--pb-border);
+      border-left: 5px solid var(--pb-accent);
+      border-radius: var(--radius);
+      background: var(--pb-surface);
+      color: var(--pb-ink);
+      box-shadow: var(--shadow);
+    }
+
+    /* 1. Soil — dark chocolate brown */
+    .pb-section[data-section="master"] {
+      --pb-surface: #f5efe9;
+      --pb-border: #cbb7a6;
+      --pb-accent: #3b2314;
+      --pb-ink: #26160d;
+      --pb-muted: #5d402f;
+      --pb-panel-bg: #fbf8f5;
+      --pb-pill-bg: #e7dbd0;
+    }
+
+    /* 2. Shoots — green */
+    .pb-section[data-section="hitl"] {
+      --pb-surface: #eef6f1;
+      --pb-border: #a8ccb7;
+      --pb-accent: #1f5c3a;
+      --pb-ink: #133823;
+      --pb-muted: #355e46;
+      --pb-panel-bg: #f8fcf9;
+      --pb-pill-bg: #d9ebdf;
+    }
+
+    /* 3. Flowers — warm yellow (high-contrast ochre-gold accent) */
+    .pb-section[data-section="project-engine"] {
+      --pb-surface: #fbf6e4;
+      --pb-border: #dec36b;
+      --pb-accent: #7a5600;
+      --pb-ink: #3b2900;
+      --pb-muted: #674d12;
+      --pb-panel-bg: #fffdf5;
+      --pb-pill-bg: #f2e4b3;
+    }
+
+    .pb-section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .pb-heading-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .pb-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      background: var(--pb-pill-bg);
+      color: var(--pb-accent);
+    }
+
+    .pb-section h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      color: var(--pb-ink);
+    }
+
+    .pb-dropdown-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.7rem 1.2rem;
-      border-radius: 12px;
-      border: 1px solid var(--panel-border);
-      background: var(--panel-bg);
-      color: var(--text-main);
-      font-size: 0.95rem;
+      gap: 0.45rem;
+      background: var(--pb-panel-bg);
+      color: var(--pb-accent);
+      border: 1px solid var(--pb-border);
+      border-radius: 8px;
+      padding: 0.48rem 0.85rem;
+      font: inherit;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      transition: background 120ms ease, border-color 120ms ease;
     }
 
-    .toggle-btn:hover {
-      background: var(--panel-bg-hover);
-      border-color: var(--accent);
-      transform: translateY(-1px);
+    .pb-dropdown-toggle:hover {
+      background: var(--pb-pill-bg);
+      border-color: var(--pb-accent);
     }
 
-    .toggle-btn .chevron { transition: transform 0.2s ease; }
-    .toggle-btn[aria-expanded="true"] .chevron { transform: rotate(180deg); }
-
-    .sub-display {
-      display: none;
-      margin-top: 1.5rem;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
+    .pb-dropdown-toggle:focus-visible {
+      outline: 2px solid var(--pb-accent);
+      outline-offset: 2px;
     }
 
-    .sub-display.is-open {
+    .pb-chevron {
+      display: inline-block;
+      transition: transform 150ms ease;
+    }
+
+    .pb-section[data-open="true"] .pb-chevron {
+      transform: rotate(180deg);
+    }
+
+    .pb-dropdown-panel {
+      margin-top: 0.9rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: 10px;
+      background: var(--pb-panel-bg);
+      border: 1px solid var(--pb-border);
+      color: var(--pb-muted);
+      font-size: 0.94rem;
+    }
+
+    .pb-dropdown-panel strong {
+      color: var(--pb-ink);
+    }
+
+    /* Card Grid */
+    .pb-cards {
+      margin-top: 1.15rem;
       display: grid;
-      animation: panelReveal 0.22s ease-out;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.95rem;
     }
 
-    @keyframes panelReveal {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .panel-card {
+    .pb-card {
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-      padding: 1.2rem;
-      border-radius: 14px;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 1rem 1.05rem;
+      border-radius: 10px;
+      background: var(--pb-panel-bg);
+      border: 1px solid var(--pb-border);
       text-decoration: none;
-      color: var(--text-main);
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      color: var(--pb-ink);
+      transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
     }
 
-    .panel-card:hover {
-      background: var(--panel-bg-hover);
-      border-color: var(--accent);
-      transform: translateY(-3px);
+    a.pb-card:hover,
+    a.pb-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--pb-accent);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      outline: none;
     }
 
-    .panel-card h2 { font-size: 1rem; color: var(--accent); }
-    .panel-card p { font-size: 0.9rem; line-height: 1.45; color: var(--text-muted); }
+    .pb-card--tbc {
+      border-style: dashed;
+      opacity: 0.9;
+    }
 
+    .pb-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.02rem;
+      color: var(--pb-accent);
+    }
+
+    .pb-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--pb-muted);
+    }
+
+    .pb-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--pb-accent);
+      background: var(--pb-pill-bg);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    /* Footer */
     footer {
-      margin-top: 3rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--panel-border);
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 2.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
     }
 
-    footer a { color: var(--accent); text-decoration: none; }
+    footer a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <strong>proxy-bots</strong>
-      <nav aria-label="Primary">
-        <a href="#overview">Overview</a>
-        <a href="#modules">Modules</a>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#top">proxy-bots</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#master-protocols">Master</a>
+        <a href="#hitl-protocols">Human In The Loop</a>
+        <a href="#project-engine-integration">Project Engine</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main id="overview">
+  <main id="top">
+    <section class="hero">
       <h1>Proxy Bots</h1>
-      <p class="intro">
+      <p>
         Modular AI proxy-bot protocols, role specifications, and workflow definitions aligned with ProjectEngine Studio design standards.
       </p>
+    </section>
 
-      <!-- === REPEATABLE BLOCK === -->
-      <section class="dropdown-block" data-stage="shoot">
-        <h2 class="block-title">Master Protocols</h2>
-        <br><br>
-      </section>
-
-      <button
-        id="toggleSubDisplay"
-        class="toggle-btn"
-        type="button"
-        aria-expanded="false"
-        aria-controls="subDisplay"
-        onclick="toggleSubDisplay('subDisplay', this)"
-      >
-        <span>Open Core Architecture</span>
-        <span class="chevron" aria-hidden="true">▾</span>
-      </button>
-
-      <section id="subDisplay" class="sub-display" aria-label="Core architecture panels">
-        <a class="panel-card" href="#role-protocols">
-          <h2>1. Protocol Master Builder</h2>
-          <p>Everything builds from here, the same way this home page lists all top levels.</p>
-          <p>protocol-factory.md</p>
+    <!-- 1. Soil: Master Protocols -->
+    <section class="pb-section" data-section="master" id="master-protocols" data-open="false">
+      <div class="pb-section-bar">
+        <div class="pb-heading-group">
+          <span class="pb-tag">Soil</span>
+          <h2>Master Protocols</h2>
+        </div>
+        <button class="pb-dropdown-toggle" type="button" aria-expanded="false" aria-controls="panel-master">
+          Core Architecture <span class="pb-chevron" aria-hidden="true">▾</span>
+        </button>
+      </div>
+      <div class="pb-dropdown-panel" id="panel-master" hidden>
+        <strong>Soil Layer:</strong> Foundational rules that every downstream bot and protocol inherits. Start here when creating new protocols, setting commit checkpoints, or defining write boundaries.
+      </div>
+      <div class="pb-cards">
+        <a class="pb-card" href="protocol-factory.md">
+          <div>
+            <h3>1. Protocol Master Builder</h3>
+            <p>Everything builds from here, the same way this home page lists all top levels.</p>
+          </div>
+          <span class="pb-file">protocol-factory.md</span>
         </a>
-
-        <a class="panel-card" href="#human-gates">
-          <h2>2. Commit Points</h2>
-          <p>When working in dialogue with AI chat bots, require them to offer periodic commit points.</p>
-          <p>commit-point.md</p>
+        <a class="pb-card" href="commit-point.md">
+          <div>
+            <h3>2. Commit Points</h3>
+            <p>When working in dialogue with AI chat bots, require them to offer periodic commit points.</p>
+          </div>
+          <span class="pb-file">commit-point.md</span>
         </a>
-
-        <a class="panel-card" href="#fuel-gauge">
-          <h2>3. Fuel Gauge</h2>
-          <p>Universal requirement for AI to advise low fuel levels and not terminate abruptly.</p>
-          <p>fuel-gauge.md</p>
+        <a class="pb-card" href="fuel-gauge.md">
+          <div>
+            <h3>3. Fuel Gauge</h3>
+            <p>Universal requirement for AI to advise low fuel levels and not terminate abruptly.</p>
+          </div>
+          <span class="pb-file">fuel-gauge.md</span>
         </a>
-
-        <a class="panel-card" href="#bot-gate">
-          <h2>4. Bot Gate</h2>
-          <p>A simple protocol to sat what bots can and cannot update, and in which circumstances.</p>
-          <p>bot-gate.md</p>
+        <a class="pb-card" href="bot-gate.md">
+          <div>
+            <h3>4. Bot Gate</h3>
+            <p>A simple protocol to say what bots can and cannot update, and in which circumstances.</p>
+          </div>
+          <span class="pb-file">bot-gate.md</span>
         </a>
-      </section>
-      
-      <!-- === REPEATABLE BLOCK === -->
-      <section class="dropdown-block" data-stage="shoot">
-        <h2 class="block-title">Human In The Loop Protocols</h2>
-        <br><br>
-      </section>
+      </div>
+    </section>
 
-      <button
-        id="toggleSubDisplay"
-        class="toggle-btn"
-        type="button"
-        aria-expanded="false"
-        aria-controls="subDisplay"
-        onclick="toggleSubDisplay('subDisplay', this)"
-      >
-        <span>Open Core Architecture</span>
-        <span class="chevron" aria-hidden="true">▾</span>
-      </button>
-
-      <section id="subDisplay" class="sub-display" aria-label="Core architecture panels">
-        <a class="panel-card" href="#digitising-paper">
-          <h2>1. Digitising Paper</h2>
-          <p>Monday morning discipline to triage paper and apply digital hygiene.</p>
-          <p>digitising-paper.md</p>
+    <!-- 2. Shoots: Human In The Loop Protocols -->
+    <section class="pb-section" data-section="hitl" id="hitl-protocols" data-open="false">
+      <div class="pb-section-bar">
+        <div class="pb-heading-group">
+          <span class="pb-tag">Shoots</span>
+          <h2>Human In The Loop Protocols</h2>
+        </div>
+        <button class="pb-dropdown-toggle" type="button" aria-expanded="false" aria-controls="panel-hitl">
+          Triage Controls <span class="pb-chevron" aria-hidden="true">▾</span>
+        </button>
+      </div>
+      <div class="pb-dropdown-panel" id="panel-hitl" hidden>
+        <strong>Shoots Layer:</strong> Practical human-facing guardrails for protecting attention, triaging heavy inputs, and turning ad hoc days into steady, repeatable progress.
+      </div>
+      <div class="pb-cards">
+        <a class="pb-card" href="digitising-paper.md">
+          <div>
+            <h3>1. Digitising Paper</h3>
+            <p>Monday morning discipline to triage paper and apply digital hygiene.</p>
+          </div>
+          <span class="pb-file">digitising-paper.md</span>
         </a>
-
-        <a class="panel-card" href="#friction-detector">
-          <h2>2. Friction Detector</h2>
-          <p>Tasks that are difficult, energy sapping, lengthy and require smart AI triage.</p>
-          <p>friction-detector.md</p>
+        <a class="pb-card" href="friction-detector.md">
+          <div>
+            <h3>2. Friction Detector</h3>
+            <p>Tasks that are difficult, energy sapping, lengthy and require smart AI triage.</p>
+          </div>
+          <span class="pb-file">friction-detector.md</span>
         </a>
-
-        <a class="panel-card" href="#heavy-comms">
-          <h2>3. Heavy Comms</h2>
-          <p>Detection of and triage for heavy communications that can adversely affect humans.</p>
-          <p>heavy-comms.md</p>
+        <a class="pb-card" href="heavy-comms.md">
+          <div>
+            <h3>3. Heavy Comms</h3>
+            <p>Detection of and triage for heavy communications that can adversely affect humans.</p>
+          </div>
+          <span class="pb-file">heavy-comms.md</span>
         </a>
-
-        <a class="panel-card" href="#dopamine-gate">
-          <h2>4. Dopamine Gate</h2>
-          <p>Detection of and triage for alluring distractions that can draw humans off course.</p>
-          <p>dopamine-gate.md</p>
+        <a class="pb-card" href="dopamine-gate.md">
+          <div>
+            <h3>4. Dopamine Gate</h3>
+            <p>Detection of and triage for alluring distractions that can draw humans off course.</p>
+          </div>
+          <span class="pb-file">dopamine-gate.md</span>
         </a>
-
-        <a class="panel-card" href="#scheduler">
-          <h2>4. Scheduler</h2>
-          <p>Smart review of current status and activity, how they fit into regular daily routines.</p>
-          <p>scheduler.md</p>
+        <a class="pb-card" href="scheduler.md">
+          <div>
+            <h3>5. Scheduler</h3>
+            <p>Smart review of current status and activity, how they fit into regular daily routines.</p>
+          </div>
+          <span class="pb-file">scheduler.md</span>
         </a>
-
-        <a class="panel-card" href="#smart-dash">
-          <h2>4. Smart Dashboards</h2>
-          <p>Ways to review current programme and highlight necessary action from an ad hoc start point.</p>
-          <p>smart-dash.md</p>
+        <a class="pb-card" href="smart-dash.md">
+          <div>
+            <h3>6. Smart Dashboards</h3>
+            <p>Ways to review current programme and highlight necessary action from an ad hoc start point.</p>
+          </div>
+          <span class="pb-file">smart-dash.md</span>
         </a>
-      </section>
-      
-      <!-- === REPEATABLE BLOCK === -->
-      <section class="dropdown-block" data-stage="shoot">
-        <h2 class="block-title">Integration with Project Engine</h2>
-        <br><br>
-      </section>
+      </div>
+    </section>
 
-      <button
-        id="toggleSubDisplay"
-        class="toggle-btn"
-        type="button"
-        aria-expanded="false"
-        aria-controls="subDisplay"
-        onclick="toggleSubDisplay('subDisplay', this)"
-      >
-        <span>Open Core Architecture</span>
-        <span class="chevron" aria-hidden="true">▾</span>
-      </button>
-
-      <section id="subDisplay" class="sub-display" aria-label="Core architecture panels">
-        <a class="panel-card" href="#community-handoff">
-          <h2>1. Community Handover</h2>
-          <p>In GamerPrise landscapes, handing over from L3 tech to L4 community, fast and smart.</p>
-          <p>community-handoff.md held in project-engine</p>
+    <!-- 3. Flowers: Integration with Project Engine -->
+    <section class="pb-section" data-section="project-engine" id="project-engine-integration" data-open="false">
+      <div class="pb-section-bar">
+        <div class="pb-heading-group">
+          <span class="pb-tag">Flowers</span>
+          <h2>Integration with Project Engine</h2>
+        </div>
+        <button class="pb-dropdown-toggle" type="button" aria-expanded="false" aria-controls="panel-pe">
+          Handover Specs <span class="pb-chevron" aria-hidden="true">▾</span>
+        </button>
+      </div>
+      <div class="pb-dropdown-panel" id="panel-pe" hidden>
+        <strong>Flowers Layer:</strong> External-facing handovers that connect Proxy Bots directly into ProjectEngine and GamerPrise community progression workflows.
+      </div>
+      <div class="pb-cards">
+        <a class="pb-card" href="https://github.com/innov8tor3/project-engine/blob/main/community-handoff.md">
+          <div>
+            <h3>1. Community Handover</h3>
+            <p>In GamerPrise landscapes, handing over from L3 tech to L4 community, fast and smart.</p>
+          </div>
+          <span class="pb-file">community-handoff.md (project-engine)</span>
         </a>
-
-        <a class="panel-card" href="#governance-to-asset">
-          <h2>2. Governance to Asset</h2>
-          <p>Rapid creation of governance assets, in time to attract gamification to widen appeal.</p>
-          <p>governance-to-asset.md</p>
+        <a class="pb-card" href="governance-to-asset.md">
+          <div>
+            <h3>2. Governance to Asset</h3>
+            <p>Rapid creation of governance assets, in time to attract gamification to widen appeal.</p>
+          </div>
+          <span class="pb-file">governance-to-asset.md</span>
         </a>
+        <div class="pb-card pb-card--tbc" aria-label="Placeholder roadmap item">
+          <div>
+            <h3>3. TBC</h3>
+            <p>Cross-links into canonical setup protocols, templates, and GamerPrise progression workflows.</p>
+          </div>
+          <span class="pb-file">Roadmap / Coming Soon</span>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        <a class="panel-card" href="#project-engine">
-          <h2>3. TBC</h2>
-          <p>Cross-links into canonical setup protocols, templates, and GamerPrise progression workflows.</p>
-        </a>
-      </section>
-    </main>
-
-    <footer>
-      Part of <a href="https://innov8tor3.github.io/project-engine/" target="_blank" rel="noopener noreferrer">ProjectEngine</a>
-      &bull; Maintained by <a href="https://github.com/innov8tor3" target="_blank" rel="noopener noreferrer">innov8tor3</a>
-      &bull; Proxy Bots on <a href="https://innov8tor3.github.io/proxy-bots/" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </footer>
-  </div>
+  <footer>
+    Part of <a href="https://innov8tor3.github.io/project-engine/">ProjectEngine</a>
+    &bull; Maintained by <a href="https://github.com/innov8tor3">innov8tor3</a>
+    &bull; Proxy Bots on <a href="https://github.com/innov8tor3/proxy-bots">GitHub</a>
+  </footer>
 
   <script>
-    function toggleSubDisplay(sectionId, button) {
-      const panel = document.getElementById(sectionId);
-      const open = panel.classList.toggle('is-open');
-      button.setAttribute('aria-expanded', String(open));
-      button.querySelector('span').textContent = open ? 'Close Core Architecture' : 'Open Core Architecture';
-    }
+    (() => {
+      document.querySelectorAll(".pb-section").forEach((section) => {
+        const toggle = section.querySelector(".pb-dropdown-toggle");
+        const panel = section.querySelector(".pb-dropdown-panel");
+        if (!toggle || !panel) return;
+
+        toggle.addEventListener("click", () => {
+          const isOpen = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!isOpen));
+          panel.hidden = isOpen;
+          section.dataset.open = String(!isOpen);
+        });
+      });
+    })();
   </script>
 </body>
 </html>
